@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { Movie, MovieRating, TmdbCastMember, TmdbMovie } from '@/types';
 import { tmdbPoster } from '@/services/tmdb';
 import { shareOrCopyMovie } from '@/services/share';
@@ -166,7 +167,7 @@ export function MovieDetailsPage({
   }
 
   function openTrailer() {
-    setTrailerOpen(true);
+    flushSync(() => setTrailerOpen(true));
     const player = trailerPlayerRef.current;
     if (!player) return;
     player.inert = false;
