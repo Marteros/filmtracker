@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import type { Movie, MovieRating, TmdbCastMember, TmdbMovie } from '@/types';
 import { tmdbPoster } from '@/services/tmdb';
 import { shareOrCopyMovie } from '@/services/share';
@@ -43,7 +42,6 @@ export function MovieDetailsPage({
   const [toast, setToast] = useState('');
   const [trailerOpen, setTrailerOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const trailerPlayerRef = useRef<HTMLElement>(null);
   const toastTimer = useRef<number | undefined>(undefined);
   const scrollSaveTimer = useRef<number | undefined>(undefined);
   const actorAutoScrollId = useRef<number | undefined>(undefined);
@@ -81,21 +79,7 @@ export function MovieDetailsPage({
 
   useEffect(() => {
     setTrailerOpen(false);
-    const player = trailerPlayerRef.current;
-    if (player && document.fullscreenElement === player && typeof document.exitFullscreen === 'function') {
-      void document.exitFullscreen().catch(() => {});
-    }
   }, [movie.id]);
-
-  useEffect(() => {
-    if (!trailerOpen) return;
-    const player = trailerPlayerRef.current;
-    const onFullscreenChange = () => {
-      if (player && document.fullscreenElement !== player) setTrailerOpen(false);
-    };
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
-  }, [trailerOpen]);
 
   const selectedActorId = selectedActor?.id;
   useLayoutEffect(() => {
@@ -167,24 +151,10 @@ export function MovieDetailsPage({
   }
 
   function openTrailer() {
-    flushSync(() => setTrailerOpen(true));
-    const player = trailerPlayerRef.current;
-    if (!player) return;
-    player.inert = false;
-    if (window.matchMedia('(max-width: 650px)').matches && typeof player.requestFullscreen === 'function') {
-      try {
-        void player.requestFullscreen().catch(() => {});
-      } catch {
-        // Keep playback inline if fullscreen is unavailable.
-      }
-    }
+    setTrailerOpen(true);
   }
 
   function closeTrailer() {
-    const player = trailerPlayerRef.current;
-    if (player && document.fullscreenElement === player && typeof document.exitFullscreen === 'function') {
-      void document.exitFullscreen().catch(() => {});
-    }
     setTrailerOpen(false);
   }
 
@@ -339,7 +309,6 @@ export function MovieDetailsPage({
               {trailer && (
                 <>
                   <section
-                    ref={trailerPlayerRef}
                     className={`details-trailer-player${trailerOpen ? ' open' : ''}`}
                     aria-label={`Trailer for ${movie.title}`}
                     aria-hidden={!trailerOpen}
@@ -355,11 +324,12 @@ export function MovieDetailsPage({
                       <iframe
                         src={
                           trailerOpen
-                            ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=1&fs=0`
+                            ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=1&fs=1`
                             : undefined
                         }
                         title={`${movie.title} trailer`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
+                        allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
                       />
                     </div>
