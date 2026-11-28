@@ -79,6 +79,7 @@ export async function getDiscoveryMovies(
     url = new URL(`${API_ROOT}/movie/${category}`);
   }
   url.searchParams.set('language', category === 'upcoming' ? 'nl' : 'en-US');
+  if (category === 'upcoming') url.searchParams.set('region', 'NL');
   url.searchParams.set('page', String(page));
 
   const payload = await requestJson<{ results?: TmdbMovie[] }>(
