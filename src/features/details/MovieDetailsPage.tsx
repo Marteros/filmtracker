@@ -42,6 +42,7 @@ export function MovieDetailsPage({
   const [toast, setToast] = useState('');
   const [trailerOpen, setTrailerOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const trailerPlayerRef = useRef<HTMLElement>(null);
   const toastTimer = useRef<number | undefined>(undefined);
   const scrollSaveTimer = useRef<number | undefined>(undefined);
   const actorAutoScrollId = useRef<number | undefined>(undefined);
@@ -77,7 +78,23 @@ export function MovieDetailsPage({
     return () => window.cancelAnimationFrame(frame);
   }, [movie.id]);
 
-  useEffect(() => setTrailerOpen(false), [movie.id]);
+  useEffect(() => {
+    setTrailerOpen(false);
+    const player = trailerPlayerRef.current;
+    if (player && document.fullscreenElement === player && typeof document.exitFullscreen === 'function') {
+      void document.exitFullscreen().catch(() => {});
+    }
+  }, [movie.id]);
+
+  useEffect(() => {
+    if (!trailerOpen) return;
+    const player = trailerPlayerRef.current;
+    const onFullscreenChange = () => {
+      if (player && document.fullscreenElement !== player) setTrailerOpen(false);
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, [trailerOpen]);
 
   const selectedActorId = selectedActor?.id;
   useLayoutEffect(() => {
@@ -150,9 +167,23 @@ export function MovieDetailsPage({
 
   function openTrailer() {
     setTrailerOpen(true);
+    const player = trailerPlayerRef.current;
+    if (!player) return;
+    player.inert = false;
+    if (window.matchMedia('(max-width: 650px)').matches && typeof player.requestFullscreen === 'function') {
+      try {
+        void player.requestFullscreen().catch(() => {});
+      } catch {
+        // Keep playback inline if fullscreen is unavailable.
+      }
+    }
   }
 
   function closeTrailer() {
+    const player = trailerPlayerRef.current;
+    if (player && document.fullscreenElement === player && typeof document.exitFullscreen === 'function') {
+      void document.exitFullscreen().catch(() => {});
+    }
     setTrailerOpen(false);
   }
 
@@ -307,6 +338,7 @@ export function MovieDetailsPage({
               {trailer && (
                 <>
                   <section
+                    ref={trailerPlayerRef}
                     className={`details-trailer-player${trailerOpen ? ' open' : ''}`}
                     aria-label={`Trailer for ${movie.title}`}
                     aria-hidden={!trailerOpen}
