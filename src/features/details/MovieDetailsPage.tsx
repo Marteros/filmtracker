@@ -322,13 +322,12 @@ export function MovieDetailsPage({
                       <iframe
                         src={
                           trailerOpen
-                            ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=0`
+                            ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=1&fs=0`
                             : undefined
                         }
                         title={`${movie.title} trailer`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
                       />
                     </div>
                   </section>
