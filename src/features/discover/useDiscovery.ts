@@ -7,6 +7,7 @@ export const DISCOVER_SECTIONS: Array<{ id: DiscoveryCategory; title: string }> 
   { id: 'trending', title: 'Trending' },
   { id: 'popular', title: 'Popular' },
   { id: 'top_rated', title: 'Top rated' },
+  { id: 'upcoming', title: 'Upcoming' },
 ];
 
 export function useDiscovery(query: string, enabled = true) {

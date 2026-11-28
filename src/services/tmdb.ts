@@ -58,7 +58,7 @@ export async function searchMovies(query: string, signal: AbortSignal): Promise<
   return (payload.results || []).filter((movie) => movie.id && movie.title);
 }
 
-export type DiscoveryCategory = 'trending' | 'popular' | 'top_rated';
+export type DiscoveryCategory = 'trending' | 'popular' | 'top_rated' | 'upcoming';
 
 export async function getDiscoveryMovies(
   category: DiscoveryCategory,
@@ -78,7 +78,7 @@ export async function getDiscoveryMovies(
   } else {
     url = new URL(`${API_ROOT}/movie/${category}`);
   }
-  url.searchParams.set('language', 'en-US');
+  url.searchParams.set('language', category === 'upcoming' ? 'nl' : 'en-US');
   url.searchParams.set('page', String(page));
 
   const payload = await requestJson<{ results?: TmdbMovie[] }>(
