@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Movie, MovieDraft, MovieRating, TmdbMovie } from '@/types';
+import type { MediaType } from '@/types';
 import { toDateInput } from '@/lib/dates';
 import { MovieSearchCombobox } from '@/components/ui/MovieSearchCombobox';
 import { RatingInput } from '@/components/ui/RatingInput';
@@ -20,6 +21,7 @@ export function MovieDialog({ open, movie, onClose, onSave }: Props) {
   const [year, setYear] = useState('');
   const [releaseDate, setReleaseDate] = useState('');
   const [status, setStatus] = useState<'seen' | 'watchlist'>('watchlist');
+  const [mediaType, setMediaType] = useState<MediaType>('movie');
   const [rating, setRating] = useState<MovieRating>();
   const [watchedAt, setWatchedAt] = useState('');
   const [note, setNote] = useState('');
@@ -42,6 +44,7 @@ export function MovieDialog({ open, movie, onClose, onSave }: Props) {
       setReleaseDate(movie?.releaseDate || '');
       const nextStatus = movie?.status || 'watchlist';
       setStatus(nextStatus);
+      setMediaType(movie?.mediaType || 'movie');
       setRating(movie?.rating);
       setWatchedAt(nextStatus === 'seen' ? toDateInput(movie?.watchedAt) || todayInput() : '');
       setNote(movie?.note || '');
@@ -69,6 +72,7 @@ export function MovieDialog({ open, movie, onClose, onSave }: Props) {
       year,
       releaseDate: releaseDate || selected?.release_date || undefined,
       status,
+      mediaType,
       rating: status === 'seen' ? rating : undefined,
       watchedAt: status === 'seen' ? watchedAt || todayInput() : undefined,
       note: note.trim(),
@@ -121,6 +125,14 @@ export function MovieDialog({ open, movie, onClose, onSave }: Props) {
           onSelect={chooseMovie}
         />
         <div className="form-row">
+          <label className="form-field" htmlFor="movie-type">
+            Type
+            <select id="movie-type" value={mediaType} onChange={(event) => setMediaType(event.target.value as MediaType)}>
+              <option value="movie">Film</option>
+              <option value="series">Serie</option>
+              <option value="anime">Anime</option>
+            </select>
+          </label>
           <label className="form-field" htmlFor="movie-year">
             Year
             <input

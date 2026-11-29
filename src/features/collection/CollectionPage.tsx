@@ -3,6 +3,7 @@ import { MovieGrid } from './MovieGrid';
 import { ViewToggle } from './ViewToggle';
 import { CollectionToolbar } from './CollectionToolbar';
 import type { CollectionView, SortOrder } from './useCollectionFilters';
+import type { MediaType } from '@/types';
 
 interface Props {
   isWatchlist: boolean;
@@ -10,6 +11,8 @@ interface Props {
   visibleMovies: Movie[];
   query: string;
   onQueryChange(value: string): void;
+  mediaTypeFilter: MediaType | 'all';
+  onMediaTypeFilterChange(value: MediaType | 'all'): void;
   focusRequest?: number;
   onSearchFocus?(): void;
   years: string[];
@@ -32,6 +35,8 @@ export function CollectionPage({
   visibleMovies,
   query,
   onQueryChange,
+  mediaTypeFilter,
+  onMediaTypeFilterChange,
   focusRequest,
   onSearchFocus,
   years,
@@ -54,7 +59,7 @@ export function CollectionPage({
   const emptyMessage =
     query && !visibleMovies.length
       ? 'No search results'
-      : !collectionCount && yearFilter !== 'all'
+      : !collectionCount && (yearFilter !== 'all' || mediaTypeFilter !== 'all')
         ? 'No movies match your filters'
         : !collectionCount
           ? isWatchlist
@@ -77,6 +82,8 @@ export function CollectionPage({
         <CollectionToolbar
           query={query}
           onQueryChange={onQueryChange}
+          mediaTypeFilter={mediaTypeFilter}
+          onMediaTypeFilterChange={onMediaTypeFilterChange}
           focusRequest={focusRequest}
           onSearchFocus={onSearchFocus}
           years={years}

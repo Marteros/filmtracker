@@ -30,6 +30,7 @@ export function normalizeMovie(value: unknown): Movie | null {
   if (typeof raw.note === 'string' && raw.note) movie.note = raw.note;
   if (typeof raw.posterPath === 'string' && raw.posterPath) movie.posterPath = raw.posterPath;
   if (typeof raw.releaseDate === 'string' && raw.releaseDate) movie.releaseDate = raw.releaseDate;
+  if (raw.mediaType === 'series' || raw.mediaType === 'anime') movie.mediaType = raw.mediaType;
   if (typeof raw.watchedAt === 'number' && Number.isFinite(raw.watchedAt)) movie.watchedAt = raw.watchedAt;
   if (typeof raw.runtime === 'number' && Number.isFinite(raw.runtime) && raw.runtime > 0) movie.runtime = raw.runtime;
   if (Array.isArray(raw.genres)) {
