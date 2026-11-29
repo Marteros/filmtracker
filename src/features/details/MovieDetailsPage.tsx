@@ -321,17 +321,15 @@ export function MovieDetailsPage({
                       </button>
                     </div>
                     <div className="details-trailer-frame">
-                      <iframe
-                        src={
-                          trailerOpen
-                            ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=1&fs=1`
-                            : undefined
-                        }
-                        title={`${movie.title} trailer`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
-                        allowFullScreen
-                        referrerPolicy="strict-origin-when-cross-origin"
-                      />
+                      {trailerOpen && (
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&playsinline=1&fs=1`}
+                          title={`${movie.title} trailer`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
+                          allowFullScreen
+                          referrerPolicy="strict-origin-when-cross-origin"
+                        />
+                      )}
                     </div>
                   </section>
                 </>
