@@ -1,5 +1,4 @@
 export type MovieStatus = 'seen' | 'watchlist';
-export type MediaType = 'movie' | 'series' | 'anime';
 export type MovieRating = 1 | 2 | 3 | 4 | 5;
 
 export interface Movie {
@@ -9,7 +8,6 @@ export interface Movie {
   year?: string;
   releaseDate?: string;
   status: MovieStatus;
-  mediaType?: MediaType;
   rating?: MovieRating;
   note?: string;
   posterPath?: string;
@@ -66,7 +64,6 @@ export interface MovieDraft {
   year: string;
   releaseDate?: string;
   status: MovieStatus;
-  mediaType: MediaType;
   rating?: MovieRating;
   note: string;
   tmdbId?: number;

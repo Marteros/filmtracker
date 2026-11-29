@@ -1,13 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { useModalScrollLock } from '@/hooks/useModalScrollLock';
 import type { SortOrder } from './useCollectionFilters';
-import type { MediaType } from '@/types';
 
 interface Props {
   open: boolean;
   years: string[];
-  mediaTypeFilter: MediaType | 'all';
-  onMediaTypeFilterChange(value: MediaType | 'all'): void;
   yearFilter: string;
   onYearFilterChange(value: string): void;
   sortOrder: SortOrder;
@@ -19,8 +16,6 @@ interface Props {
 export function FilterDialog({
   open,
   years,
-  mediaTypeFilter,
-  onMediaTypeFilterChange,
   yearFilter,
   onYearFilterChange,
   sortOrder,
@@ -67,15 +62,6 @@ export function FilterDialog({
             ×
           </button>
         </div>
-        <label className="form-field">
-          Type
-          <select aria-label="Filter by type" value={mediaTypeFilter} onChange={(event) => onMediaTypeFilterChange(event.target.value as MediaType | 'all')}>
-            <option value="all">All types</option>
-            <option value="movie">Films</option>
-            <option value="series">Series</option>
-            <option value="anime">Anime</option>
-          </select>
-        </label>
         <label className="form-field">
           Year
           <select

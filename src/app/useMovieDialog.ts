@@ -54,7 +54,6 @@ export function useMovieDialog(
       year: draft.year || undefined,
       releaseDate: draft.releaseDate || old?.releaseDate,
       status: draft.status,
-      mediaType: draft.mediaType === 'movie' ? undefined : draft.mediaType,
       rating: draft.status === 'seen' ? draft.rating : undefined,
       note: draft.note || undefined,
       tmdbId: draft.tmdbId,

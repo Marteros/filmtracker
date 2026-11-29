@@ -1,13 +1,10 @@
 import { SearchField } from '@/components/ui/SearchField';
 import { ViewToggle } from './ViewToggle';
-import type { MediaType } from '@/types';
 import type { CollectionView, SortOrder } from './useCollectionFilters';
 
 interface Props {
   query: string;
   onQueryChange(value: string): void;
-  mediaTypeFilter: MediaType | 'all';
-  onMediaTypeFilterChange(value: MediaType | 'all'): void;
   focusRequest?: number;
   onSearchFocus?(): void;
   years: string[];
@@ -22,8 +19,6 @@ interface Props {
 export function CollectionToolbar({
   query,
   onQueryChange,
-  mediaTypeFilter,
-  onMediaTypeFilterChange,
   focusRequest,
   onSearchFocus,
   years,
@@ -46,15 +41,6 @@ export function CollectionToolbar({
       />
       <div className="collection-controls">
         <ViewToggle view={collectionView} onChange={onCollectionViewChange} />
-        <label className={`select-control${mediaTypeFilter !== 'all' ? ' active' : ''}`}>
-          <span className="select-label-text">Type</span>
-          <select aria-label="Filter by type" value={mediaTypeFilter} onChange={(event) => onMediaTypeFilterChange(event.target.value as MediaType | 'all')}>
-            <option value="all">All types</option>
-            <option value="movie">Films</option>
-            <option value="series">Series</option>
-            <option value="anime">Anime</option>
-          </select>
-        </label>
         <label className={`select-control${yearFilter !== 'all' ? ' active' : ''}`}>
           <span className="select-label-text">Year</span>
           <select

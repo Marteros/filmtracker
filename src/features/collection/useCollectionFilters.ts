@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { matchesSearchQuery } from '@/lib/movie';
-import type { MediaType, Movie } from '@/types';
+import type { Movie } from '@/types';
 
 export type SortOrder = 'newest' | 'oldest' | 'title' | 'year' | 'rating';
 export type CollectionView = 'grid' | 'list';
@@ -17,7 +17,6 @@ function readCollectionView(): CollectionView {
 
 export function useCollectionFilters(movies: Movie[], isWatchlist: boolean, query: string) {
   const [yearFilter, setYearFilter] = useState('all');
-  const [mediaTypeFilter, setMediaTypeFilter] = useState<MediaType | 'all'>('all');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
   const [collectionView, setCollectionView] = useState<CollectionView>(readCollectionView);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -42,8 +41,7 @@ export function useCollectionFilters(movies: Movie[], isWatchlist: boolean, quer
       .filter((movie) => {
         const matchesQuery = matchesSearchQuery(movie, query);
         const matchesYear = yearFilter === 'all' || movie.year === yearFilter;
-        const matchesType = mediaTypeFilter === 'all' || (movie.mediaType || 'movie') === mediaTypeFilter;
-        return matchesQuery && matchesYear && matchesType;
+        return matchesQuery && matchesYear;
       })
       .sort((a, b) => {
         if (sortOrder === 'oldest') return a.addedAt - b.addedAt;
@@ -53,7 +51,7 @@ export function useCollectionFilters(movies: Movie[], isWatchlist: boolean, quer
         if (sortOrder === 'rating') return (b.rating || 0) - (a.rating || 0) || b.addedAt - a.addedAt;
         return b.addedAt - a.addedAt;
       });
-  }, [mediaTypeFilter, query, sortOrder, statusMovies, yearFilter]);
+  }, [query, sortOrder, statusMovies, yearFilter]);
 
   const changeCollectionView = useCallback((view: CollectionView) => {
     setCollectionView(view);
@@ -76,7 +74,6 @@ export function useCollectionFilters(movies: Movie[], isWatchlist: boolean, quer
 
   const resetFilters = useCallback(() => {
     setYearFilter('all');
-    setMediaTypeFilter('all');
     setSortOrder('newest');
     window.scrollTo(0, 0);
   }, []);
@@ -112,8 +109,6 @@ export function useCollectionFilters(movies: Movie[], isWatchlist: boolean, quer
 
   return {
     yearFilter,
-    mediaTypeFilter,
-    changeMediaTypeFilter: setMediaTypeFilter,
     changeYearFilter,
     sortOrder,
     changeSortOrder,

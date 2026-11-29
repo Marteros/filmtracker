@@ -196,7 +196,7 @@ export default function App() {
       onSearchChange={changeSearchQuery}
       onSearchFocus={prefetchDiscover}
       showMobileFilter={nav.activeTab === 'history' || nav.activeTab === 'watchlist'}
-      mobileFilterActive={filters.mediaTypeFilter !== 'all' || filters.yearFilter !== 'all' || filters.sortOrder !== 'newest'}
+      mobileFilterActive={filters.yearFilter !== 'all' || filters.sortOrder !== 'newest'}
       mobileFiltersOpen={filters.mobileFiltersOpen}
       onMobileFilterToggle={() => (filters.mobileFiltersOpen ? filtersOverlay.close() : openFilters())}
       storageError={storageError}
@@ -210,8 +210,6 @@ export default function App() {
           visibleMovies={filters.visibleMovies}
           query={searchQuery}
           onQueryChange={changeSearchQuery}
-          mediaTypeFilter={filters.mediaTypeFilter}
-          onMediaTypeFilterChange={filters.changeMediaTypeFilter}
           focusRequest={searchFocusRequest}
           onSearchFocus={prefetchDiscover}
           years={filters.years}
@@ -271,8 +269,6 @@ export default function App() {
       <FilterDialog
         open={filters.mobileFiltersOpen}
         years={filters.years}
-        mediaTypeFilter={filters.mediaTypeFilter}
-        onMediaTypeFilterChange={filters.changeMediaTypeFilter}
         yearFilter={filters.yearFilter}
         onYearFilterChange={filters.changeYearFilter}
         sortOrder={filters.sortOrder}
